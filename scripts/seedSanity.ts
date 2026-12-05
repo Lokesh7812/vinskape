@@ -429,14 +429,16 @@ async function seed() {
   // 13. Products & Furniture
   console.log("Seeding Products & Furniture...");
   for (const [index, prod] of defaultProductsData.entries()) {
-    const img = await safeSanityImage(prod.image, prod.name, `product-${index + 1}`);
+    const img = prod.image
+      ? await safeSanityImage(prod.image, prod.name, `product-${index + 1}`)
+      : undefined;
     await client.createOrReplace({
       _id: `seed-prod-${index + 1}`,
       _type: "productItem",
       name: prod.name,
       desc: prod.desc,
       features: prod.features,
-      image: img,
+      ...(img ? { image: img } : {}),
       icon: prod.icon,
       order: index + 1,
     });

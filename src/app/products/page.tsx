@@ -1,18 +1,27 @@
-import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
+import { ProductsClient } from "@/components/products/ProductsClient";
 import type { Metadata } from "next";
-import { getProductsData } from "@/sanity/lib/data";
+import {
+  getCorporateClientsData,
+  getPartnerBrandsData,
+  getProductsData,
+} from "@/sanity/lib/data";
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Products | VINSKAPE Interior Design",
-  description: "Explore Vinskape's curated collection of premium furniture and furnishings.",
+  description:
+    "Explore Vinskape's curated collection of furniture, furnishings, interior works, fabrication, and turnkey solutions.",
 };
 
 export default async function ProductsPage() {
-  const products = await getProductsData();
+  const [products, brandGroups, clients] = await Promise.all([
+    getProductsData(),
+    getPartnerBrandsData(),
+    getCorporateClientsData(),
+  ]);
 
   return (
     <main>
@@ -20,46 +29,47 @@ export default async function ProductsPage() {
         eyebrow="OUR PRODUCTS"
         title="Crafted with care,"
         titleAccent="built to last."
-        subtitle="A curated collection of premium furniture and furnishings for your perfect interior."
+        subtitle="A curated collection of premium furniture, interior works, and architectural solutions for your space."
         backgroundImage="/images/Living Room/Living Room/8.png"
       />
 
-      <section className="prod-section shell">
-        {products.map((product, i) => (
-          <article className={`prod-card ${i % 2 === 1 ? "prod-card--reverse" : ""}`} key={product.name}>
-            <div className="prod-card-img">
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
+      <ProductsClient products={products} />
+
+      <section className="prod-brands shell" aria-labelledby="brands-heading">
+        <div className="prod-brands-head">
+          <p className="eyebrow dark">SPECIFICATIONS &amp; SOURCING</p>
+          <h2 id="brands-heading">
+            Brands we <em>work with.</em>
+          </h2>
+        </div>
+        <div className="prod-brands-grid">
+          {brandGroups.map((group) => (
+            <div className="prod-brand-group" key={group.category}>
+              <h3>{group.category}</h3>
+              <div className="prod-brand-chips">
+                {group.brands.map((brand) => (
+                  <span className="prod-brand-chip" key={brand}>
+                    {brand}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="prod-card-content">
-              {product.icon && <div className="prod-card-icon">{product.icon}</div>}
-              <span className="prod-card-num">0{i + 1}</span>
-              <h2>{product.name}</h2>
-              <p>{product.desc}</p>
-              {product.features && product.features.length > 0 && (
-                <ul className="prod-features">
-                  {product.features.map((f) => (
-                    <li key={f}>
-                      <span className="prod-check">✓</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <a
-                href={`/contact?service=${encodeURIComponent(product.name)}`}
-                className="button light"
-                style={{ display: "inline-flex", alignItems: "center", textDecoration: "none" }}
-              >
-                Enquire Now <span>↗</span>
-              </a>
-            </div>
-          </article>
-        ))}
+          ))}
+        </div>
+      </section>
+
+      <section className="prod-trusted" aria-labelledby="trusted-heading">
+        <div className="shell">
+          <p className="eyebrow dark">TRUSTED BY</p>
+          <h2 id="trusted-heading">Corporate clients</h2>
+          <div className="prod-trusted-list">
+            {clients.map((clientName) => (
+              <span className="prod-trusted-item" key={clientName}>
+                {clientName}
+              </span>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

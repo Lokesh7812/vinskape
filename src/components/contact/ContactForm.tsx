@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const serviceOptions = [
   "Residential – 2BHK Interior",
@@ -16,18 +16,61 @@ const serviceOptions = [
   "Enterprise – Collaborative Workspace",
   "Products – Furniture",
   "Products – Curtains",
+  "Wooden Furnitures",
+  "Custom Made Sofas",
+  "Cushion Furnitures",
+  "Recliners",
+  "Curtains",
+  "False Ceiling",
+  "Painting & Lighting",
+  "Home Theatres",
+  "Doors & Windows",
+  "Glass Work",
+  "Tensile Canopies",
+  "Blinds",
+  "MS / SS Fabrications",
+  "UPVC Fabrications",
+  "Centralised AC (HVAC)",
+  "Landscaping",
+  "Pest Control Solutions",
+  "Signages",
   "Other",
 ];
 
-export function ContactForm() {
+function resolveServiceOption(raw?: string): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  const matched = serviceOptions.find(
+    (option) => option.toLowerCase() === trimmed.toLowerCase()
+  );
+  return matched || trimmed;
+}
+
+export function ContactForm({ initialService }: { initialService?: string }) {
+  const resolvedInitial = resolveServiceOption(initialService);
+
+  const options = useMemo(() => {
+    if (!resolvedInitial || serviceOptions.includes(resolvedInitial)) {
+      return serviceOptions;
+    }
+    return [resolvedInitial, ...serviceOptions];
+  }, [resolvedInitial]);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    service: "",
+    service: resolvedInitial,
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (resolvedInitial) {
+      setFormData((prev) => ({ ...prev, service: resolvedInitial }));
+    }
+  }, [resolvedInitial]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,7 +138,7 @@ export function ContactForm() {
             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
           >
             <option value="">Select a service</option>
-            {serviceOptions.map((s) => (
+            {options.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>

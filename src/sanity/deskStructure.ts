@@ -180,7 +180,17 @@ export const deskStructure: StructureResolver = (S) =>
         ),
 
       // 6. Products & Furniture
-      S.documentTypeListItem("productItem").title("Products & Furniture"),
+      S.listItem()
+        .title("Products & Furniture")
+        .child(
+          S.list()
+            .title("Products & Furniture")
+            .items([
+              S.documentTypeListItem("product").title("Products Catalog"),
+              S.documentTypeListItem("partnerBrandGroup").title("Brands We Work With"),
+              S.documentTypeListItem("corporateClient").title("Trusted By (Clients)"),
+            ])
+        ),
 
       // 7. Testimonials
       S.documentTypeListItem("testimonial").title("Testimonials"),

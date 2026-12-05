@@ -55,6 +55,27 @@ export const productsQuery = `*[_type == "productItem"] | order(order asc){
   icon
 }`;
 
+export const productsCatalogQuery = `*[_type == "product" && visible == true] | order(order asc){
+  "num": number,
+  "name": title,
+  "slug": slug.current,
+  "desc": description,
+  features,
+  "image": image.asset->url,
+  "imageAlt": image.alt,
+  "icon": emoji,
+  category
+}`;
+
+export const partnerBrandsQuery = `*[_type == "partnerBrandGroup" && visible == true] | order(order asc){
+  category,
+  brands
+}`;
+
+export const corporateClientsQuery = `*[_type == "corporateClient" && visible == true] | order(order asc){
+  name
+}`;
+
 export const portfolioCategoriesQuery = `*[_type == "portfolioCategory" && active == true] | order(order asc){
   name,
   "slug": slug.current,

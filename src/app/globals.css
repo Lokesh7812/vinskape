@@ -608,7 +608,7 @@ footer{background:#25241f;color:#ece6dc;padding:64px 0 23px}.footer-top{display:
 .prod-section{padding:80px 0 40px}
 .prod-card{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:80px;background:white;overflow:hidden;border:1px solid #e8e3da}
 .prod-card--reverse{direction:rtl}.prod-card--reverse>*{direction:ltr}
-.prod-card-img{position:relative;min-height:450px;overflow:hidden}
+.prod-card-img{position:relative;aspect-ratio:16/10;min-height:380px;overflow:hidden}
 .prod-card-img img{object-fit:cover;transition:.6s}
 .prod-card:hover img{transform:scale(1.04)}
 .prod-card-content{padding:50px 45px;display:flex;flex-direction:column;justify-content:center}
@@ -619,6 +619,32 @@ footer{background:#25241f;color:#ece6dc;padding:64px 0 23px}.footer-top{display:
 .prod-features{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .prod-features li{font-size:12px;display:flex;align-items:center;gap:8px;color:#5a5650}
 .prod-check{color:var(--gold);font-weight:600}
+
+/* Products filter & extended catalog */
+.prod-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;padding-bottom:20px;border-bottom:1px solid #ddd6cb}
+.prod-filter-btn{padding:8px 18px;border-radius:20px;font-family:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);background:transparent;color:#5a5650;cursor:pointer;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.prod-filter-btn:hover{border-color:var(--gold);color:var(--ink)}
+.prod-filter-btn--active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prod-filter-btn--active:hover{color:var(--paper);border-color:var(--ink)}
+.prod-compact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.prod-card--compact{grid-template-columns:1fr;margin-bottom:0;height:100%}
+.prod-card--compact .prod-card-content{height:100%;padding:40px 36px}
+
+/* Brands we work with */
+.prod-brands{padding:40px 0 70px;border-top:1px solid var(--stone)}
+.prod-brands-head{margin-bottom:32px}
+.prod-brands-head h2{font-family:var(--font-serif);font-size:clamp(30px,3.5vw,44px);font-weight:400;margin:10px 0 0;color:var(--ink)}
+.prod-brands-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.prod-brand-group{background:white;border:1px solid #e8e3da;padding:26px 28px}
+.prod-brand-group h3{font-family:var(--font-serif);font-size:21px;font-weight:500;margin:0 0 14px;color:var(--ink)}
+.prod-brand-chips{display:flex;flex-wrap:wrap;gap:10px}
+.prod-brand-chip{font-size:12px;letter-spacing:.04em;padding:7px 14px;background:var(--paper);border:1px solid #e2dbd0;border-radius:2px;color:#4a4640}
+
+/* Trusted by corporate clients */
+.prod-trusted{background:#ebe6dd;border-top:1px solid var(--stone);padding:56px 0;text-align:center}
+.prod-trusted h2{font-family:var(--font-serif);font-size:clamp(26px,3vw,36px);font-weight:400;margin:10px 0 28px;color:var(--ink)}
+.prod-trusted-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 36px}
+.prod-trusted-item{font-family:var(--font-serif);font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--ink);letter-spacing:.02em}
 
 /* ══════════════════════════════════════════
    TESTIMONIALS PAGE
@@ -746,9 +772,12 @@ footer{background:#25241f;color:#ece6dc;padding:64px 0 23px}.footer-top{display:
   .gal-grid,.gal-grid--completed{grid-template-columns:1fr}
   .dlr-trust-grid{grid-template-columns:1fr;gap:30px}
   .prod-card,.prod-card--reverse{grid-template-columns:1fr;direction:ltr}
-  .prod-card-img{min-height:320px}
+  .prod-card-img{min-height:0;aspect-ratio:16/10}
   .prod-card-content{padding:30px 24px}
   .prod-features{grid-template-columns:1fr}
+  .prod-compact-grid{grid-template-columns:1fr;gap:22px}
+  .prod-card--compact .prod-card-content{padding:30px 24px}
+  .prod-brands-grid{grid-template-columns:1fr;gap:18px}
   .tst-grid{grid-template-columns:1fr}
   .abt-story{grid-template-columns:1fr;gap:40px}.abt-story-img{height:380px}
   .abt-values-grid{grid-template-columns:1fr 1fr}
@@ -811,6 +840,12 @@ footer{background:#25241f;color:#ece6dc;padding:64px 0 23px}.footer-top{display:
   .prod-card-content h2{font-size:24px}
   .prod-features{grid-template-columns:1fr;gap:8px}
   .prod-features li{font-size:11px}
+  .prod-filters{gap:8px;margin-bottom:28px}
+  .prod-filter-btn{padding:6px 13px;font-size:10px}
+  .prod-card--compact .prod-card-content{padding:24px 16px}
+  .prod-brand-group{padding:20px 18px}
+  .prod-trusted{padding:42px 0}
+  .prod-trusted-list{flex-direction:column;gap:12px}
   /* Contact page mobile fixes */
   .cnt-section{padding:50px 0 60px}
   .cnt-info h2{font-size:28px}

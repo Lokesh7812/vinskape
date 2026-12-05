@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "studio": "sanity dev",
     "seed:sanity": "tsx scripts/seed-sanity.ts",
+    "seed:products": "tsx scripts/seed-products.ts",
     "cleanup:seed-projects": "tsx scripts/cleanup-seed-projects.ts"
   },
   "dependencies": {

@@ -11,8 +11,15 @@ export const metadata: Metadata = {
   description: "Get in touch with Vinskape for inquiries, consultations, and interior design quotes.",
 };
 
-export default async function ContactPage() {
-  const data = await getContactData();
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ service?: string }>;
+}) {
+  const [{ service }, data] = await Promise.all([
+    searchParams ?? Promise.resolve<{ service?: string }>({}),
+    getContactData(),
+  ]);
 
   const contactInfo = [
     { icon: "📞", label: "Phone", value: data.phone, href: `tel:${data.phone.replace(/[^0-9+]/g, "")}` },
@@ -98,7 +105,7 @@ export default async function ContactPage() {
 
           {/* Contact Form */}
           <div className="cnt-form-wrap">
-            <ContactForm />
+            <ContactForm initialService={service} />
           </div>
         </div>
       </section>

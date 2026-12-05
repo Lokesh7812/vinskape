@@ -17,9 +17,10 @@ export async function POST(req: NextRequest) {
     revalidatePath("/gallery/ongoing");
     revalidatePath("/gallery/completed");
     revalidatePath("/gallery");
+    revalidatePath("/products");
     return NextResponse.json({
       revalidated: true,
-      message: "Gallery pages revalidated successfully",
+      message: "Gallery and products pages revalidated successfully",
       now: Date.now(),
     });
   } catch (err: unknown) {

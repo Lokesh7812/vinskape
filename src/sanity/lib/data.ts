@@ -4,7 +4,9 @@ import {
   aboutQuery,
   servicesQuery,
   galleryQuery,
-  productsQuery,
+  productsCatalogQuery,
+  partnerBrandsQuery,
+  corporateClientsQuery,
   portfolioCategoriesQuery,
   portfolioCategoryBySlugQuery,
   testimonialsQuery,
@@ -454,60 +456,293 @@ export async function getGalleryData(): Promise<{ ongoing: GalleryItem[]; comple
 // ----------------------------------------------------
 // Products Page Data
 // ----------------------------------------------------
+export type ProductCategory =
+  | "Furniture & Furnishing"
+  | "Interior Works"
+  | "Fabrication & Glass"
+  | "Outdoor & Services";
+
+export const productFilterCategories: readonly ("All" | ProductCategory)[] = [
+  "All",
+  "Furniture & Furnishing",
+  "Interior Works",
+  "Fabrication & Glass",
+  "Outdoor & Services",
+];
+
 export interface ProductItemData {
+  num: string;
+  slug: string;
   name: string;
   desc: string;
   features: string[];
-  image: string;
+  image?: string;
+  imageAlt?: string;
   icon?: string;
+  category: ProductCategory;
 }
+
+export interface BrandGroupData {
+  category: string;
+  brands: string[];
+}
+
+export const brandWorkGroups: BrandGroupData[] = [
+  {
+    category: "Paints",
+    brands: ["JSW"],
+  },
+  {
+    category: "Kitchen & Appliances",
+    brands: ["Electrolux", "Crompton Greaves", "Crompton", "Havells", "Inventa"],
+  },
+  {
+    category: "Doors & Fittings",
+    brands: ["Ozone", "Doorset Euro"],
+  },
+  {
+    category: "Comfort & Furnishing",
+    brands: ["Suhanaa", "Nilkamal"],
+  },
+];
+
+export const trustedClients: string[] = [
+  "Hyundai Glovis",
+  "Shriram Properties",
+  "Tusker Designs",
+];
 
 export const defaultProductsData: ProductItemData[] = [
   {
+    num: "01",
+    slug: "wooden-furnitures",
     name: "Wooden Furnitures",
     desc: "Handcrafted solid wood furniture built with premium teak, walnut and oak. From dining tables to bookshelves, each piece is designed for lasting beauty and structural integrity.",
     features: ["Solid wood construction", "Custom finishes", "Lifetime durability", "Traditional & modern styles"],
     image: "/images/Dining/Dining/Dining.png",
     icon: "🪵",
+    category: "Furniture & Furnishing",
   },
   {
+    num: "02",
+    slug: "custom-made-sofas",
     name: "Custom Made Sofas",
     desc: "Bespoke sofa designs tailored to your space, style and comfort preferences. Choose your fabric, dimensions and configuration for a truly personal centrepiece.",
     features: ["Made to measure", "Premium fabrics", "Ergonomic design", "5-year frame warranty"],
     image: "/images/Living Room/Living Room/Living.png",
     icon: "🛋️",
+    category: "Furniture & Furnishing",
   },
   {
+    num: "03",
+    slug: "cushion-furnitures",
     name: "Cushion Furnitures",
     desc: "Luxuriously upholstered accent chairs, ottomans and seating designed for comfort without compromising on aesthetics. Perfect for living rooms and lounges.",
     features: ["High-density foam", "Stain-resistant fabrics", "Modular options", "Designer patterns"],
     image: "/images/Living Room/Living Room/3.png",
     icon: "💺",
+    category: "Furniture & Furnishing",
   },
   {
+    num: "04",
+    slug: "recliners",
     name: "Recliners",
     desc: "Premium recliners with smooth mechanisms, plush cushioning and elegant leather or fabric upholstery. Designed for ultimate relaxation in your living space.",
     features: ["Manual & motorized", "Genuine leather options", "Zero-gravity positions", "Built-in lumbar support"],
     image: "/images/Living Room/Living Room/7.png",
     icon: "🪑",
+    category: "Furniture & Furnishing",
   },
   {
+    num: "05",
+    slug: "curtains",
     name: "Curtains",
     desc: "Curated curtain collections ranging from sheer elegance to blackout luxury. Custom lengths, motorized tracks and premium fabrics to complement every interior.",
     features: ["Motorized options", "Blackout & sheer", "Custom sizing", "UV protection"],
     image: "/images/Bedroom/Bedroom/Bedroom.png",
     icon: "🪟",
+    category: "Furniture & Furnishing",
+  },
+  {
+    num: "06",
+    slug: "false-ceiling",
+    name: "False Ceiling",
+    desc: "Interior & exterior false ceilings in gypsum, POP and PVC with integrated cove lighting.",
+    features: ["Gypsum, POP & PVC options", "Cove & concealed lighting", "Interior & exterior use", "Custom designs"],
+    image: "/products/false-ceiling.webp",
+    icon: "🏠",
+    category: "Interior Works",
+  },
+  {
+    num: "07",
+    slug: "painting-lighting",
+    name: "Painting & Lighting",
+    desc: "Complete interior and exterior painting with decorative lighting plans to lift every space.",
+    features: ["Interior & exterior painting", "Texture & designer finishes", "Accent & ambient lighting", "Neat, on-time finishing"],
+    image: "/products/painting-lighting.webp",
+    icon: "🎨",
+    category: "Interior Works",
+  },
+  {
+    num: "08",
+    slug: "home-theatres",
+    name: "Home Theatres",
+    desc: "Dedicated home theatre rooms with acoustic treatment, seating and lighting for a cinema-like feel.",
+    features: ["Acoustic wall & ceiling treatment", "Projector & screen setup", "Recliner seating options", "Mood lighting"],
+    icon: "🎬",
+    category: "Interior Works",
+  },
+  {
+    num: "09",
+    slug: "doors-windows",
+    name: "Doors & Windows",
+    desc: "Doors and windows in wood, UPVC and aluminium, built to fit your design and security needs.",
+    features: ["Wooden, UPVC & aluminium", "Custom sizes & finishes", "Sturdy hardware", "Sound & weather resistance"],
+    image: "/products/doors-windows.webp",
+    icon: "🚪",
+    category: "Interior Works",
+  },
+  {
+    num: "10",
+    slug: "glass-work",
+    name: "Glass Work",
+    desc: "Pergola glass roofing, mirrors, partitions and custom glass installations.",
+    features: ["Pergola glass work", "Decorative & wall mirrors", "Toughened glass options", "Precise installation"],
+    image: "/products/glass-work.webp",
+    icon: "🪞",
+    category: "Fabrication & Glass",
+  },
+  {
+    num: "11",
+    slug: "tensile-canopies",
+    name: "Tensile Canopies",
+    desc: "Durable tensile structures for porches, parking, terraces and outdoor seating.",
+    features: ["UV & weather resistant fabric", "Custom shapes & colours", "Parking & terrace use", "Low maintenance"],
+    icon: "⛱️",
+    category: "Outdoor & Services",
+  },
+  {
+    num: "12",
+    slug: "blinds",
+    name: "Blinds",
+    desc: "Roller, zebra and wooden blinds for light control and privacy.",
+    features: ["Roller, zebra & wooden styles", "Light control & privacy", "Custom sizing", "Motorized options"],
+    icon: "🪟",
+    category: "Furniture & Furnishing",
+  },
+  {
+    num: "13",
+    slug: "ms-ss-fabrications",
+    name: "MS / SS Fabrications",
+    desc: "Custom mild steel and stainless steel work: railings, gates, grills, frames and staircases.",
+    features: ["MS & SS fabrication", "Railings, gates & grills", "Rust-resistant finishes", "Made to measure"],
+    icon: "🔩",
+    category: "Fabrication & Glass",
+  },
+  {
+    num: "14",
+    slug: "upvc-fabrications",
+    name: "UPVC Fabrications",
+    desc: "UPVC windows, doors and partitions that are durable and easy to maintain.",
+    features: ["Termite & rust proof", "Weather & noise resistant", "Low maintenance", "Energy efficient"],
+    icon: "🏗️",
+    category: "Fabrication & Glass",
+  },
+  {
+    num: "15",
+    slug: "centralised-ac",
+    name: "Centralised AC (HVAC)",
+    desc: "Planning and installation of centralised AC and HVAC systems for homes and commercial spaces.",
+    features: ["Design & load planning", "Residential & commercial", "Energy-efficient systems", "Installation & support"],
+    icon: "❄️",
+    category: "Outdoor & Services",
+  },
+  {
+    num: "16",
+    slug: "landscaping",
+    name: "Landscaping",
+    desc: "Garden, terrace and balcony landscaping that blends greenery with your architecture.",
+    features: ["Garden & terrace design", "Plant & lawn selection", "Outdoor lighting", "Hardscape elements"],
+    icon: "🌿",
+    category: "Outdoor & Services",
+  },
+  {
+    num: "17",
+    slug: "pest-control",
+    name: "Pest Control Solutions",
+    desc: "Safe, effective pest control for homes, offices and construction sites.",
+    features: ["Termite & general pest control", "Safe, family-friendly methods", "Residential & commercial", "Scheduled treatments"],
+    icon: "🐜",
+    category: "Outdoor & Services",
+  },
+  {
+    num: "18",
+    slug: "signages",
+    name: "Signages",
+    desc: "Indoor and outdoor signage: name boards, LED signs and branding displays.",
+    features: ["Name boards & LED signs", "Indoor & outdoor", "Custom branding", "Durable materials"],
+    icon: "🪧",
+    category: "Outdoor & Services",
   },
 ];
+
+interface SanityCatalogProductRow {
+  num?: string;
+  slug?: string;
+  name?: string;
+  desc?: string;
+  features?: string[];
+  image?: string;
+  imageAlt?: string;
+  icon?: string;
+  category?: ProductCategory;
+}
 
 export async function getProductsData(): Promise<ProductItemData[]> {
   if (!hasSanityConfig) return defaultProductsData;
   try {
-    const list = await client.fetch<ProductItemData[]>(productsQuery);
-    const valid = list?.filter((p) => Boolean(p.name && p.image)) ?? [];
-    return valid.length ? valid : defaultProductsData;
+    const list = await client.fetch<SanityCatalogProductRow[]>(productsCatalogQuery);
+    const valid =
+      list?.filter(
+        (p): p is SanityCatalogProductRow & { name: string } => Boolean(p?.name)
+      ) ?? [];
+    if (!valid.length) return defaultProductsData;
+
+    return valid.map((item, idx) => ({
+      num: item.num || String(idx + 1).padStart(2, "0"),
+      slug: item.slug || item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      name: item.name,
+      desc: item.desc || "",
+      features: Array.isArray(item.features) ? item.features : [],
+      image: item.image || undefined,
+      imageAlt: item.imageAlt || item.name,
+      icon: item.icon || undefined,
+      category: item.category || "Furniture & Furnishing",
+    }));
   } catch {
     return defaultProductsData;
+  }
+}
+
+export async function getPartnerBrandsData(): Promise<BrandGroupData[]> {
+  if (!hasSanityConfig) return brandWorkGroups;
+  try {
+    const list = await client.fetch<BrandGroupData[]>(partnerBrandsQuery);
+    const valid = list?.filter((g) => Boolean(g?.category && g?.brands?.length)) ?? [];
+    return valid.length ? valid : brandWorkGroups;
+  } catch {
+    return brandWorkGroups;
+  }
+}
+
+export async function getCorporateClientsData(): Promise<string[]> {
+  if (!hasSanityConfig) return trustedClients;
+  try {
+    const list = await client.fetch<Array<{ name?: string }>>(corporateClientsQuery);
+    const valid = list?.map((c) => c?.name).filter((n): n is string => Boolean(n)) ?? [];
+    return valid.length ? valid : trustedClients;
+  } catch {
+    return trustedClients;
   }
 }
 

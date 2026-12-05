@@ -783,6 +783,121 @@ export const schemaTypes = [
   }),
 
   defineType({
+    name: "product",
+    title: "Product",
+    type: "document",
+    fields: [
+      defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
+      defineField({
+        name: "slug",
+        title: "Slug",
+        type: "slug",
+        options: { source: "title", maxLength: 96 },
+        validation: (r) => r.required(),
+      }),
+      defineField({
+        name: "number",
+        title: "Display Number",
+        type: "string",
+        description: "Two-digit display number (e.g. 01, 06, 18)",
+        validation: (r) => r.required(),
+      }),
+      defineField({ name: "emoji", title: "Emoji Fallback", type: "string" }),
+      defineField({
+        name: "category",
+        title: "Category",
+        type: "string",
+        options: {
+          list: [
+            { title: "Furniture & Furnishing", value: "Furniture & Furnishing" },
+            { title: "Interior Works", value: "Interior Works" },
+            { title: "Fabrication & Glass", value: "Fabrication & Glass" },
+            { title: "Outdoor & Services", value: "Outdoor & Services" },
+          ],
+          layout: "dropdown",
+        },
+        validation: (r) => r.required(),
+      }),
+      defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
+      defineField({
+        name: "features",
+        title: "Features (4 bullet points)",
+        type: "array",
+        of: [defineArrayMember({ type: "string" })],
+        validation: (r) => r.max(4),
+      }),
+      defineField({
+        name: "image",
+        title: "Product Image",
+        type: "image",
+        options: { hotspot: true },
+        fields: [defineField({ name: "alt", title: "Alt Text", type: "string" })],
+      }),
+      defineField({ name: "order", title: "Sort Order", type: "number", validation: (r) => r.required() }),
+      defineField({ name: "visible", title: "Visible", type: "boolean", initialValue: true }),
+    ],
+    preview: {
+      select: {
+        title: "title",
+        number: "number",
+        category: "category",
+        media: "image",
+      },
+      prepare({ title, number, category, media }) {
+        return {
+          title: number ? `${number} — ${title}` : title,
+          subtitle: category || "",
+          media,
+        };
+      },
+    },
+  }),
+
+  defineType({
+    name: "partnerBrandGroup",
+    title: "Partner Brand Group",
+    type: "document",
+    fields: [
+      defineField({ name: "category", title: "Category", type: "string", validation: (r) => r.required() }),
+      defineField({
+        name: "brands",
+        title: "Brand Names",
+        type: "array",
+        of: [defineArrayMember({ type: "string" })],
+        validation: (r) => r.required().min(1),
+      }),
+      defineField({ name: "order", title: "Sort Order", type: "number", validation: (r) => r.required() }),
+      defineField({ name: "visible", title: "Visible", type: "boolean", initialValue: true }),
+    ],
+    preview: {
+      select: { title: "category", brands: "brands" },
+      prepare({ title, brands }) {
+        return {
+          title,
+          subtitle: Array.isArray(brands) ? brands.join(", ") : "",
+        };
+      },
+    },
+  }),
+
+  defineType({
+    name: "corporateClient",
+    title: "Corporate Client",
+    type: "document",
+    fields: [
+      defineField({ name: "name", title: "Client Name", type: "string", validation: (r) => r.required() }),
+      defineField({ name: "order", title: "Sort Order", type: "number", validation: (r) => r.required() }),
+      defineField({ name: "visible", title: "Visible", type: "boolean", initialValue: true }),
+    ],
+    preview: {
+      select: { title: "name", order: "order" },
+      prepare({ title, order }) {
+        return { title, subtitle: order != null ? `Order ${order}` : "" };
+      },
+    },
+  }),
+
+  defineType({
     name: "productItem",
     title: "Products & Furniture",
     type: "document",
