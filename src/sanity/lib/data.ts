@@ -545,12 +545,17 @@ export const defaultProductsData: ProductItemData[] = [
   },
   {
     num: "04",
-    slug: "recliners",
-    name: "Recliners",
-    desc: "Premium recliners with smooth mechanisms, plush cushioning and elegant leather or fabric upholstery. Designed for ultimate relaxation in your living space.",
-    features: ["Manual & motorized", "Genuine leather options", "Zero-gravity positions", "Built-in lumbar support"],
-    image: "/images/Living Room/Living Room/7.png",
-    icon: "🪑",
+    slug: "home-theatres-and-recliners",
+    name: "Home Theatres and Recliners",
+    desc: "Dedicated home theatre rooms with acoustic treatment, mood lighting, and plush manual or motorized recliners for a cinema-like feel.",
+    features: [
+      "Acoustic wall & ceiling treatment",
+      "Projector, screen & mood lighting",
+      "Manual & motorized recliners",
+      "Zero-gravity & lumbar support",
+    ],
+    image: "/products/home-theatres-and-recliners.webp",
+    icon: "🎬",
     category: "Furniture & Furnishing",
   },
   {
@@ -585,15 +590,6 @@ export const defaultProductsData: ProductItemData[] = [
   },
   {
     num: "08",
-    slug: "home-theatres",
-    name: "Home Theatres",
-    desc: "Dedicated home theatre rooms with acoustic treatment, seating and lighting for a cinema-like feel.",
-    features: ["Acoustic wall & ceiling treatment", "Projector & screen setup", "Recliner seating options", "Mood lighting"],
-    icon: "🎬",
-    category: "Interior Works",
-  },
-  {
-    num: "09",
     slug: "doors-windows",
     name: "Doors & Windows",
     desc: "Doors and windows in wood, UPVC and aluminium, built to fit your design and security needs.",
@@ -603,7 +599,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Interior Works",
   },
   {
-    num: "10",
+    num: "09",
     slug: "glass-work",
     name: "Glass Work",
     desc: "Pergola glass roofing, mirrors, partitions and custom glass installations.",
@@ -613,7 +609,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Fabrication & Glass",
   },
   {
-    num: "11",
+    num: "10",
     slug: "tensile-canopies",
     name: "Tensile Canopies",
     desc: "Durable tensile structures for porches, parking, terraces and outdoor seating.",
@@ -622,7 +618,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Outdoor & Services",
   },
   {
-    num: "12",
+    num: "11",
     slug: "blinds",
     name: "Blinds",
     desc: "Roller, zebra and wooden blinds for light control and privacy.",
@@ -631,7 +627,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Furniture & Furnishing",
   },
   {
-    num: "13",
+    num: "12",
     slug: "ms-ss-fabrications",
     name: "MS / SS Fabrications",
     desc: "Custom mild steel and stainless steel work: railings, gates, grills, frames and staircases.",
@@ -640,7 +636,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Fabrication & Glass",
   },
   {
-    num: "14",
+    num: "13",
     slug: "upvc-fabrications",
     name: "UPVC Fabrications",
     desc: "UPVC windows, doors and partitions that are durable and easy to maintain.",
@@ -649,7 +645,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Fabrication & Glass",
   },
   {
-    num: "15",
+    num: "14",
     slug: "centralised-ac",
     name: "Centralised AC (HVAC)",
     desc: "Planning and installation of centralised AC and HVAC systems for homes and commercial spaces.",
@@ -658,7 +654,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Outdoor & Services",
   },
   {
-    num: "16",
+    num: "15",
     slug: "landscaping",
     name: "Landscaping",
     desc: "Garden, terrace and balcony landscaping that blends greenery with your architecture.",
@@ -667,7 +663,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Outdoor & Services",
   },
   {
-    num: "17",
+    num: "16",
     slug: "pest-control",
     name: "Pest Control Solutions",
     desc: "Safe, effective pest control for homes, offices and construction sites.",
@@ -676,7 +672,7 @@ export const defaultProductsData: ProductItemData[] = [
     category: "Outdoor & Services",
   },
   {
-    num: "18",
+    num: "17",
     slug: "signages",
     name: "Signages",
     desc: "Indoor and outdoor signage: name boards, LED signs and branding displays.",

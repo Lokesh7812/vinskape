@@ -107,6 +107,16 @@ async function main() {
     productCount++;
   }
 
+  // Remove deprecated separate docs now merged into product-home-theatres-and-recliners
+  const obsoleteIds = ["product-recliners", "product-home-theatres"];
+  for (const oldId of obsoleteIds) {
+    try {
+      await client.delete(oldId);
+    } catch {
+      // Ignore if already absent
+    }
+  }
+
   let brandGroupCount = 0;
   for (const [index, group] of brandWorkGroups.entries()) {
     await client.createOrReplace({
